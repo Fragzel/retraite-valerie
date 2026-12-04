@@ -105,6 +105,33 @@
 
     document.body.classList.toggle("dernier-jour", b.estDernierJour);
     confettis(b.estDernierJour);
+    decoNoel(maintenant());
+  }
+
+  // Guirlande et neige légère du 1er décembre au 6 janvier.
+  function decoNoel(d) {
+    var actif = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+    var zone = $("noel");
+    zone.hidden = !actif;
+    var flocons = zone.querySelectorAll(".flocon");
+    if (!actif) {
+      for (var k = 0; k < flocons.length; k++) zone.removeChild(flocons[k]);
+      return;
+    }
+    if (flocons.length) return;
+    for (var i = 0; i < 26; i++) {
+      var f = document.createElement("span");
+      var taille = 3 + Math.random() * 5;
+      f.className = "flocon";
+      f.style.width = f.style.height = taille + "px";
+      f.style.left = Math.random() * 100 + "%";
+      f.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+      f.style.animationDuration = 14 + Math.random() * 12 + "s";
+      f.style.animationDelay = -Math.random() * 26 + "s";
+      f.style.setProperty("--derive", Math.round(Math.random() * 80 - 40) + "px");
+      f.style.setProperty("--rotation", "0deg");
+      zone.appendChild(f);
+    }
   }
 
   function confettis(actifs) {

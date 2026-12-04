@@ -305,7 +305,69 @@ body.nuit .confettis { display: none; }
   to { transform: translate3d(var(--derive, 0px), 110vh, 0) rotate(var(--rotation, 720deg)); }
 }
 
+/* ---------- Déco de Noël (du 1er décembre au 6 janvier, voir app.js) ---------- */
+
+.noel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+body.nuit .noel { display: none; }
+
+/* Guirlande : motif guirlande.svg de 200 × 60 px, répété sur la largeur */
+.guirlande,
+.lueur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-size: 200px 60px;
+  background-repeat: repeat-x;
+}
+
+.guirlande {
+  background-image: url("../guirlande.svg");
+  filter: drop-shadow(0 3px 4px rgba(43, 29, 82, 0.35));
+}
+
+/* Halos des ampoules, qui scintillent en alternance */
+.lueur { animation: scintiller 2.6s ease-in-out infinite alternate; }
+
+.lueur-a {
+  background-image:
+    radial-gradient(circle at 22px 29px, rgba(255, 110, 110, 0.75), rgba(255, 110, 110, 0) 18px),
+    radial-gradient(circle at 123px 36px, rgba(120, 230, 160, 0.75), rgba(120, 230, 160, 0) 18px);
+}
+
+.lueur-b {
+  animation-delay: -1.3s;
+  background-image:
+    radial-gradient(circle at 77px 36px, rgba(255, 220, 120, 0.8), rgba(255, 220, 120, 0) 18px),
+    radial-gradient(circle at 178px 29px, rgba(120, 200, 255, 0.75), rgba(120, 200, 255, 0) 18px);
+}
+
+@keyframes scintiller {
+  from { opacity: 0.15; }
+  to { opacity: 1; }
+}
+
+/* Neige légère */
+.flocon {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  animation: tomber linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .confetti { animation-duration: 20s !important; }
+  .confetti, .flocon { animation-duration: 20s !important; }
   #ecran { transition: none; }
 }

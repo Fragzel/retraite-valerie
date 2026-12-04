@@ -5,6 +5,7 @@ Une tablette posée sur le bureau de Valérie affiche en permanence :
 - le **nombre de jours de travail avant la quille**, à côté d'un dessin de plage (parasol, transat et livre). Le calcul exclut les week-ends, les jours fériés, ses vendredis non travaillés (elle travaille un vendredi sur deux) et ses congés ;
 - des **petites phrases rigolotes** qui changent toutes les 30 secondes. Ses collègues peuvent en écrire en scannant le **QR code** de l'écran ;
 - des messages du jour (« Encore un lundi de moins 💪 », « En congé 🌴 », « Cap des 100 jours ! »…), puis « Dernier jour ! » avec des confettis. Rien n'est prévu après le départ : l'écran « Dernier jour ! » reste affiché.
+- du 1er décembre au 6 janvier, une **petite déco de Noël** : guirlande lumineuse en haut de l'écran et neige légère. Elle s'enlève toute seule.
 
 ## Comment ça marche
 
