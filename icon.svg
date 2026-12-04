@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2b1d52"/>
+      <stop offset="0.56" stop-color="#6d3a7a"/>
+      <stop offset="1" stop-color="#e0607e"/>
+    </linearGradient>
+    <linearGradient id="mer" x1="0" y1="340" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f9a35b"/>
+      <stop offset="1" stop-color="#c94f6d"/>
+    </linearGradient>
+    <clipPath id="coins"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#coins)">
+    <rect width="512" height="340" fill="url(#ciel)"/>
+    <path d="M136 340a120 120 0 0 1 240 0z" fill="#ffd166"/>
+    <rect y="340" width="512" height="172" fill="url(#mer)"/>
+    <g stroke="#ffd166" stroke-width="12" stroke-linecap="round" opacity="0.75">
+      <path d="M156 372h200M181 404h150M206 436h100M231 468h50"/>
+    </g>
+  </g>
+</svg>

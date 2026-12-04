@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b1d52">
+  <title>Une bêtise pour l'écran ?</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="colonne">
+    <header class="entete">
+      <p id="decompte" class="surtitre" hidden></p>
+      <h1>Une bêtise à écrire&nbsp;?</h1>
+      <p>Ta phrase s'affichera sur l'écran de <span class="prenom">Valérie</span> d'ici une minute ou deux.</p>
+    </header>
+
+    <form id="formulaire" class="carte" novalidate>
+      <label for="texte">Ta phrase</label>
+      <textarea id="texte" maxlength="200" rows="4" required
+        placeholder="Ex. : Bientôt, ta seule réunion sera l'apéro."></textarea>
+      <p class="compteur"><span id="compteur">0</span> / 200</p>
+
+      <label for="auteur">Ton prénom <span class="facultatif">(facultatif)</span></label>
+      <input id="auteur" type="text" maxlength="40" autocomplete="given-name">
+
+      <button id="envoyer" type="submit" class="bouton">Envoyer 🚀</button>
+      <p id="message" class="message" role="status"></p>
+    </form>
+
+    <section id="merci" class="carte merci" hidden>
+      <p class="grand">🎉</p>
+      <h2>C'est envoyé&nbsp;!</h2>
+      <p>Regarde l'écran : ta phrase passe en premier, avec un badge «&nbsp;✨ Nouveau&nbsp;».</p>
+      <button id="encore" type="button" class="bouton secondaire">En écrire une autre</button>
+    </section>
+
+    <p class="note">Reste gentil : <span class="prenom">Valérie</span> peut masquer les phrases 😉</p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/calendrier.js"></script>
+  <script src="js/page-phrase.js"></script>
+</body>
+</html>

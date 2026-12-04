@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b1d52">
+  <meta name="robots" content="noindex">
+  <title>Réglages de l'afficheur</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="colonne">
+    <header class="entete">
+      <h1>Réglages de l'afficheur</h1>
+      <p id="apercu" class="apercu">Chargement…</p>
+    </header>
+
+    <!-- Affiché si le lien ne contient pas le bon code -->
+    <form id="acces" class="carte" hidden>
+      <h2>🔒 Code d'accès</h2>
+      <p id="acces-texte">Ce lien est incomplet. Tape le code qu'on t'a donné :</p>
+      <input id="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="submit" class="bouton">Ouvrir les réglages</button>
+      <p id="acces-message" class="message erreur" role="alert"></p>
+    </form>
+
+    <div id="contenu" hidden>
+      <section class="carte">
+        <h2>📅 Mon départ</h2>
+        <label for="dernierJour">Mon dernier jour de travail</label>
+        <input id="dernierJour" type="date" required>
+        <p class="aide">Si ce jour n'est pas travaillé, l'écran compte jusqu'au dernier jour travaillé avant.</p>
+
+        <label for="prenom">Prénom affiché sur l'écran</label>
+        <input id="prenom" type="text" maxlength="40" required>
+      </section>
+
+      <section class="carte">
+        <h2>Mes vendredis</h2>
+        <label class="choix"><input type="radio" name="vendredis" value="tous"> Je travaille tous les vendredis</label>
+        <label class="choix"><input type="radio" name="vendredis" value="alternes"> Je travaille un vendredi sur deux</label>
+        <div id="bloc-alternes">
+          <p id="question-vendredi" class="libelle">Ce vendredi, je travaille :</p>
+          <div class="bascule">
+            <label><input type="radio" name="ce-vendredi" value="oui"><span>Oui</span></label>
+            <label><input type="radio" name="ce-vendredi" value="non"><span>Non</span></label>
+          </div>
+          <p id="vendredis-suivants" class="aide"></p>
+        </div>
+      </section>
+
+      <section class="carte">
+        <h2>Ma journée</h2>
+        <label for="heureFinJournee">Ma journée de travail se termine à</label>
+        <select id="heureFinJournee"></select>
+        <p class="aide">À partir de cette heure, la journée est comptée comme faite.</p>
+        <label class="case"><input id="lundiPentecoteFerie" type="checkbox"> Le lundi de Pentecôte est férié pour moi</label>
+        <p class="aide">Décoche s'il s'agit de ta journée de solidarité (travaillée).</p>
+      </section>
+
+      <details class="carte">
+        <summary>Réglages de l'écran</summary>
+        <label for="debutDecompte">Début de la barre de progression</label>
+        <input id="debutDecompte" type="date">
+        <div class="deux-colonnes">
+          <div>
+            <label for="nuitDebut">Écran sombre dès</label>
+            <select id="nuitDebut"></select>
+          </div>
+          <div>
+            <label for="nuitFin">jusqu'à</label>
+            <select id="nuitFin"></select>
+          </div>
+        </div>
+        <label class="case"><input id="nuitLeWeekend" type="checkbox"> Écran sombre tout le week-end</label>
+      </details>
+
+      <div class="barre-enregistrer">
+        <button id="enregistrer" type="button" class="bouton">Enregistrer</button>
+        <p id="message-reglages" class="message" role="status"></p>
+      </div>
+
+      <section class="carte">
+        <h2>🌴 Mes congés</h2>
+        <form id="form-conge" class="form-conge">
+          <div class="deux-colonnes">
+            <div>
+              <label for="conge-debut">Du</label>
+              <input id="conge-debut" type="date" required>
+            </div>
+            <div>
+              <label for="conge-fin">Au <span class="facultatif">(inclus)</span></label>
+              <input id="conge-fin" type="date">
+            </div>
+          </div>
+          <p class="aide">Pour un seul jour, laisse « Au » vide.</p>
+          <label for="conge-commentaire">Motif <span class="facultatif">(affiché sur l'écran)</span></label>
+          <input id="conge-commentaire" type="text" maxlength="60" placeholder="Vacances, RTT, rendez-vous…">
+          <button type="submit" class="bouton">Ajouter ce congé</button>
+          <p id="message-conge" class="message" role="status"></p>
+        </form>
+        <ul id="conges-a-venir" class="liste"></ul>
+        <details id="bloc-conges-passes" class="sous-liste" hidden>
+          <summary>Congés passés (<span id="nb-conges-passes">0</span>)</summary>
+          <ul id="conges-passes" class="liste"></ul>
+        </details>
+      </section>
+
+      <section class="carte">
+        <h2>💬 Phrases des collègues</h2>
+        <p class="aide">Elles arrivent par le QR code de l'écran. Touche « Masquer » pour en retirer une.</p>
+        <ul id="liste-phrases" class="liste"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/calendrier.js"></script>
+  <script src="js/page-reglages.js"></script>
+</body>
+</html>

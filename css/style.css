@@ -1,0 +1,294 @@
+:root {
+  --nuit: #2b1d52;
+  --prune: #6d3a7a;
+  --corail: #e0607e;
+  --abricot: #f9a35b;
+  --soleil: #ffd166;
+  --texte: #fff8f0;
+  --texte-doux: rgba(255, 248, 240, 0.78);
+  --carte: rgba(255, 250, 243, 0.95);
+  --carte-texte: #2b1d52;
+  --police-titre: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --police-texte: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--texte);
+  font-family: var(--police-texte);
+  background-color: var(--nuit);
+  background-image:
+    radial-gradient(circle at 50% 115%, rgba(255, 209, 102, 0.55), transparent 50%),
+    linear-gradient(165deg, var(--nuit) 0%, var(--prune) 45%, var(--corail) 78%, var(--abricot) 100%);
+  transition: background-color 2s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- Mise en page ---------- */
+
+#ecran {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 3vmin, 28px);
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+           max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  transform: translate(var(--dx, 0px), var(--dy, 0px));
+  transition: transform 3s ease, opacity 2s;
+}
+
+.decompte {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.phrases {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2.5vmin, 20px);
+}
+
+@media (orientation: landscape) {
+  #ecran {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+  }
+  .phrases { height: 100%; justify-content: center; }
+  .pied { grid-column: 1 / -1; }
+}
+
+/* ---------- Décompte ---------- */
+
+.decompte p { margin: 0; }
+
+.badge {
+  margin-bottom: clamp(6px, 2vmin, 16px) !important;
+  padding: 0.35em 1em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-weight: 700;
+  font-size: clamp(14px, 3.6vmin, 28px);
+}
+
+.titre {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: clamp(22px, 7vmin, 56px);
+  line-height: 1.1;
+}
+
+.nombre {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: clamp(88px, 34vmin, 320px);
+  line-height: 0.95;
+  color: var(--soleil);
+  text-shadow: 0 0.04em 0.12em rgba(43, 29, 82, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.nombre.texte {
+  font-size: clamp(38px, 12vmin, 120px);
+  line-height: 1.05;
+  margin: 0.15em 0 !important;
+}
+
+.libelle {
+  font-size: clamp(16px, 4.6vmin, 38px);
+  font-weight: 700;
+}
+
+.progression {
+  width: min(100%, 520px);
+  margin-top: clamp(10px, 3vmin, 26px);
+}
+
+.barre {
+  height: clamp(8px, 1.8vmin, 14px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.barre-remplie {
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--abricot), var(--soleil));
+  transition: width 1.5s ease;
+}
+
+#progression-texte {
+  margin-top: 0.4em;
+  font-size: clamp(13px, 3vmin, 22px);
+  color: var(--texte-doux);
+}
+
+.depart {
+  margin-top: 0.3em !important;
+  font-size: clamp(13px, 3vmin, 22px);
+  color: var(--texte-doux);
+}
+
+/* ---------- Carte des phrases ---------- */
+
+.carte {
+  position: relative;
+  margin: 0;
+  padding: clamp(18px, 4.5vmin, 36px) clamp(18px, 5vmin, 40px);
+  border-radius: 22px;
+  background: var(--carte);
+  color: var(--carte-texte);
+  box-shadow: 0 10px 30px rgba(43, 29, 82, 0.35);
+}
+
+.carte::before {
+  content: "“";
+  position: absolute;
+  top: -0.32em;
+  left: 0.18em;
+  font-family: Georgia, serif;
+  font-size: clamp(64px, 16vmin, 140px);
+  line-height: 1;
+  color: var(--corail);
+}
+
+.carte blockquote,
+.carte figcaption {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.carte.cache blockquote,
+.carte.cache figcaption {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.carte blockquote {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(18px, 5.2vmin, 42px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.carte blockquote.longue { font-size: clamp(16px, 4.2vmin, 34px); }
+.carte blockquote.tres-longue { font-size: clamp(14px, 3.4vmin, 28px); }
+
+.carte figcaption {
+  margin-top: 0.6em;
+  text-align: right;
+  font-size: clamp(14px, 3.6vmin, 28px);
+  color: var(--prune);
+  font-style: italic;
+}
+
+.carte figcaption:empty { display: none; }
+
+.nouveau {
+  position: absolute;
+  top: -0.8em;
+  right: 1em;
+  padding: 0.2em 0.8em;
+  border-radius: 999px;
+  background: var(--soleil);
+  color: var(--nuit);
+  font-weight: 700;
+  font-size: clamp(12px, 3vmin, 22px);
+  box-shadow: 0 4px 12px rgba(43, 29, 82, 0.3);
+}
+
+/* ---------- QR code ---------- */
+
+.qr-bloc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(14px, 3.4vmin, 26px);
+  line-height: 1.25;
+}
+
+.qr-bloc p { margin: 0; }
+
+.qr {
+  flex: 0 0 auto;
+  width: clamp(76px, 20vmin, 170px);
+  height: clamp(76px, 20vmin, 170px);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.qr svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- Pied de page ---------- */
+
+.pied {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(12px, 2.6vmin, 18px);
+  color: var(--texte-doux);
+}
+
+#etat.erreur { color: var(--soleil); }
+
+/* ---------- Mode nuit ---------- */
+
+body.nuit {
+  background-color: #000;
+  background-image: none;
+}
+
+body.nuit #ecran { opacity: 0.3; }
+body.nuit .confettis { display: none; }
+
+/* ---------- Confettis ---------- */
+
+.confettis {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  opacity: 0.9;
+  animation: tomber linear infinite;
+}
+
+@keyframes tomber {
+  to { transform: translate3d(var(--derive, 0px), 110vh, 0) rotate(var(--rotation, 720deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti { animation-duration: 20s !important; }
+  #ecran { transition: none; }
+}
