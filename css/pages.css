@@ -308,9 +308,8 @@ input:focus, select:focus, textarea:focus {
 
 .logo-page {
   display: block;
-  height: 72px;
+  height: 90px;
   width: auto;
   margin: 0 auto 10px;
-  transform: rotate(-12deg);
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
 }

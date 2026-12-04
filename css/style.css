@@ -121,13 +121,12 @@ body {
 
 .logo {
   flex: 0 0 auto;
-  height: clamp(70px, 25vmin, 230px);
+  height: clamp(80px, 28vmin, 260px);
   width: auto;
-  transform: rotate(-12deg);
-  filter: drop-shadow(0 6px 10px rgba(43, 29, 82, 0.45));
+  filter: drop-shadow(0 6px 10px rgba(43, 29, 82, 0.5));
 }
 
-.ligne-nombre.texte .logo { height: clamp(44px, 13vmin, 120px); }
+.ligne-nombre.texte .logo { height: clamp(50px, 15vmin, 140px); }
 
 .libelle {
   font-size: clamp(16px, 4.6vmin, 38px);
