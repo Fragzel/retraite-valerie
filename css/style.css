@@ -320,6 +320,19 @@ body.nuit .confettis { display: none; }
 
 body.nuit .noel { display: none; }
 
+/* Bonnet de Père Noël à la place du guillemet de la carte */
+body.noel .carte::before {
+  content: "";
+  top: calc(-0.5 * clamp(46px, 11vmin, 96px));
+  left: -0.4em;
+  width: clamp(60px, 14.3vmin, 125px);
+  height: clamp(46px, 11vmin, 96px);
+  font-size: 16px;
+  background: url("../bonnet.svg") center / contain no-repeat;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 4px 6px rgba(43, 29, 82, 0.35));
+}
+
 /* Guirlande : motif guirlande.svg de 200 × 60 px, répété sur la largeur */
 .guirlande,
 .lueur {

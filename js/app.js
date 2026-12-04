@@ -113,6 +113,7 @@
     var actif = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
     var zone = $("noel");
     zone.hidden = !actif;
+    document.body.classList.toggle("noel", actif);
     var flocons = zone.querySelectorAll(".flocon");
     if (!actif) {
       for (var k = 0; k < flocons.length; k++) zone.removeChild(flocons[k]);

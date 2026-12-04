@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 100">
+  <!-- Bonnet de Père Noël posé sur le coin de la carte des phrases (période de Noël, voir css/style.css) -->
+  <defs>
+    <linearGradient id="bn-rouge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0444f"/>
+      <stop offset="1" stop-color="#b3122a"/>
+    </linearGradient>
+  </defs>
+  <!-- Corps du bonnet, pointe retombant vers la droite -->
+  <path d="M14 76C18 42 42 14 76 10C98 8 112 20 114 46C106 36 96 32 88 36C94 48 100 62 106 76Z" fill="url(#bn-rouge)"/>
+  <path d="M30 70C34 46 50 26 72 20" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="6" stroke-linecap="round"/>
+  <!-- Pompon -->
+  <circle cx="114" cy="50" r="11" fill="#ffffff"/>
+  <circle cx="117" cy="54" r="5" fill="#e6e3ee"/>
+  <!-- Bordure en fourrure -->
+  <rect x="6" y="70" width="110" height="24" rx="12" fill="#ffffff"/>
+  <g fill="#e6e3ee">
+    <circle cx="22" cy="86" r="4"/><circle cx="42" cy="84" r="3.5"/><circle cx="62" cy="87" r="4"/>
+    <circle cx="82" cy="84" r="3.5"/><circle cx="100" cy="86" r="4"/>
+  </g>
+</svg>
