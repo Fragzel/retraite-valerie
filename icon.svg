@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Icône de l'application : le dessin de bouteille.svg sur fond coucher de soleil -->
+  <!-- Icône de l'application : le dessin de vacances.svg sur fond coucher de soleil -->
   <defs>
     <linearGradient id="ciel" x1="0" y1="0" x2="0.35" y2="1">
       <stop offset="0" stop-color="#2b1d52"/>
@@ -7,87 +7,89 @@
       <stop offset="0.82" stop-color="#e0607e"/>
       <stop offset="1" stop-color="#f9a35b"/>
     </linearGradient>
-    <radialGradient id="halo" cx="0.5" cy="0.55" r="0.5">
-      <stop offset="0" stop-color="#ffd166" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
-    </radialGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#ciel)"/>
-  <circle cx="256" cy="290" r="210" fill="url(#halo)"/>
-  <svg x="96" y="40" width="320" height="440" viewBox="0 0 230 400">
-  <!-- Logo « Bientôt la quille ! » : bouteille de bordeaux et verre de vin rouge.
+  <svg x="46" y="30" width="420" height="460" viewBox="0 0 260 320">
+  <!-- Logo « Bientôt la quille ! » : plage, parasol, transat et livre.
        icon.svg reprend le même dessin : modifier les deux ensemble. -->
   <defs>
-    <linearGradient id="bq-verre" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#0b2417"/>
-      <stop offset="0.22" stop-color="#2f6046"/>
-      <stop offset="0.42" stop-color="#1a4130"/>
-      <stop offset="0.8" stop-color="#0f2c1e"/>
-      <stop offset="1" stop-color="#061409"/>
+    <linearGradient id="vq-mer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fd3e0"/>
+      <stop offset="1" stop-color="#1f8fb4"/>
     </linearGradient>
-    <linearGradient id="bq-capsule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#4a0a1a"/>
-      <stop offset="0.3" stop-color="#a0213f"/>
-      <stop offset="0.6" stop-color="#6e1229"/>
-      <stop offset="1" stop-color="#3a0714"/>
+    <linearGradient id="vq-sable" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7b0"/>
+      <stop offset="1" stop-color="#f0bf6a"/>
     </linearGradient>
-    <linearGradient id="bq-etiquette" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e9dcc0"/>
-      <stop offset="0.35" stop-color="#fbf4e4"/>
-      <stop offset="1" stop-color="#ddcdae"/>
-    </linearGradient>
-    <linearGradient id="bq-vin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8f1631"/>
-      <stop offset="1" stop-color="#3e0514"/>
-    </linearGradient>
-    <clipPath id="bq-coupe">
-      <path d="M118 236H178C180 292 168 318 148 320C128 318 116 292 118 236Z"/>
+    <radialGradient id="vq-halo">
+      <stop offset="0.55" stop-color="#ffd166" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="vq-toile-parasol">
+      <path d="M-92 52C-92 2-50-16 0-16S92 2 92 52Q69 40 46 52Q23 40 0 52Q-23 40-46 52Q-69 40-92 52Z"/>
     </clipPath>
   </defs>
 
-  <!-- Bouteille de bordeaux -->
-  <g>
-    <path d="M58 26H82V146C82 168 120 174 120 204V378Q120 390 108 390H32Q20 390 20 378V204C20 174 58 168 58 146Z"
-          fill="url(#bq-verre)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
-    <!-- Reflets -->
-    <rect x="30" y="214" width="7" height="160" rx="3.5" fill="#fff" opacity="0.32"/>
-    <path d="M40 186C46 176 56 170 62 164" stroke="#fff" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round" fill="none"/>
-    <rect x="62" y="104" width="4" height="40" rx="2" fill="#fff" opacity="0.25"/>
-    <!-- Capsule -->
-    <path d="M56 22H84V98H56Z" fill="url(#bq-capsule)"/>
-    <rect x="55" y="16" width="30" height="10" rx="3" fill="#7d1730"/>
-    <rect x="56" y="86" width="28" height="4" fill="#d4a94f"/>
-    <rect x="56" y="30" width="28" height="3" fill="#d4a94f"/>
-    <!-- Étiquette -->
-    <rect x="26" y="242" width="88" height="112" rx="4" fill="url(#bq-etiquette)"/>
-    <rect x="31" y="247" width="78" height="102" rx="2" fill="none" stroke="#b08a3e" stroke-width="1.6"/>
-    <!-- Grappe de raisin -->
-    <g fill="#6e1f4a">
-      <circle cx="64" cy="263" r="4"/><circle cx="72" cy="263" r="4"/><circle cx="80" cy="263" r="4"/>
-      <circle cx="68" cy="270" r="4"/><circle cx="76" cy="270" r="4"/>
-      <circle cx="72" cy="277" r="4"/>
-    </g>
-    <path d="M72 259C72 255 75 253 79 253" stroke="#3d6b2f" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <text x="70" y="298" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="10" fill="#6b4a1c">Grand cru</text>
-    <text x="70" y="318" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="15" fill="#5a0f24" textLength="68" lengthAdjust="spacingAndGlyphs">LA QUILLE</text>
-    <line x1="44" y1="326" x2="96" y2="326" stroke="#b08a3e" stroke-width="1"/>
-    <text x="70" y="341" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#6b4a1c" letter-spacing="2">2027</text>
+  <!-- Soleil -->
+  <circle cx="214" cy="40" r="40" fill="url(#vq-halo)"/>
+  <circle cx="214" cy="40" r="22" fill="#ffd166"/>
+
+  <!-- Mer -->
+  <rect x="10" y="226" width="240" height="60" rx="30" fill="url(#vq-mer)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round">
+    <path d="M30 240q8-6 16 0t16 0"/>
+    <path d="M186 238q8-6 16 0t16 0"/>
+    <path d="M110 250q8-6 16 0t16 0"/>
   </g>
 
-  <!-- Verre de vin rouge, devant la bouteille -->
-  <g>
-    <!-- Vin -->
-    <g clip-path="url(#bq-coupe)">
-      <rect x="110" y="276" width="80" height="50" fill="url(#bq-vin)"/>
-      <ellipse cx="148" cy="276" rx="30" ry="4.5" fill="#a8203f"/>
+  <!-- Sable -->
+  <path d="M2 300C38 254 222 250 258 300Q260 318 244 318H16Q0 318 2 300Z" fill="url(#vq-sable)"/>
+  <g fill="#d9a24f" opacity="0.6">
+    <circle cx="40" cy="304" r="2"/><circle cx="96" cy="296" r="1.6"/><circle cx="214" cy="292" r="1.8"/>
+    <circle cx="150" cy="306" r="1.6"/><circle cx="236" cy="306" r="2"/>
+  </g>
+
+  <!-- Parasol (penché, planté dans le sable) -->
+  <g transform="translate(122 66) rotate(-12)">
+    <rect x="-3.5" y="-14" width="7" height="230" rx="3" fill="#8a5a33"/>
+    <rect x="-3.5" y="-14" width="2.5" height="230" rx="1.2" fill="#ffffff" opacity="0.25"/>
+    <g clip-path="url(#vq-toile-parasol)">
+      <rect x="-100" y="-30" width="200" height="90" fill="#fff6ea"/>
+      <path d="M0-16C-40-14-70 4-92 54H-46C-40 20-22-4 0-16Z" fill="#ef5a5a"/>
+      <path d="M0-16C22-4 40 20 46 54H92C70 4 40-14 0-16Z" fill="#ef5a5a"/>
     </g>
-    <!-- Coupe -->
-    <path d="M118 236H178C180 292 168 318 148 320C128 318 116 292 118 236Z"
-          fill="#fff" fill-opacity="0.14" stroke="#fff" stroke-opacity="0.85" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M126 246C125 270 128 290 136 302" stroke="#fff" stroke-opacity="0.65" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <!-- Pied -->
-    <rect x="146" y="319" width="4" height="58" fill="#fff" fill-opacity="0.85"/>
-    <ellipse cx="148" cy="381" rx="26" ry="6" fill="#fff" fill-opacity="0.85"/>
+    <path d="M-92 52C-92 2-50-16 0-16S92 2 92 52Q69 40 46 52Q23 40 0 52Q-23 40-46 52Q-69 40-92 52Z"
+          fill="none" stroke="#7a2e3a" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-70 10C-50-6-26-12-4-12" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="-19" r="5" fill="#8a5a33"/>
+  </g>
+
+  <!-- Transat -->
+  <g stroke-linecap="round" fill="none">
+    <!-- Montant arrière, derrière la toile -->
+    <path d="M34 182L122 296" stroke="#7d4f2a" stroke-width="7"/>
+    <!-- Toile rayée -->
+    <g stroke-linecap="butt">
+      <path d="M38 186Q72 286 140 248" stroke="#2f7fc1" stroke-width="26"/>
+      <path d="M38 186Q72 286 140 248" stroke="#fff6ea" stroke-width="16"/>
+      <path d="M38 186Q72 286 140 248" stroke="#2f7fc1" stroke-width="6"/>
+    </g>
+    <!-- Montant avant, devant la toile, et barres où la toile est tendue -->
+    <path d="M144 244L54 296" stroke="#9b6436" stroke-width="7"/>
+    <path d="M24 192L52 180" stroke="#9b6436" stroke-width="7"/>
+    <path d="M134 238L146 260" stroke="#9b6436" stroke-width="7"/>
+  </g>
+
+  <!-- Livre ouvert, posé sur le sable -->
+  <g transform="translate(196 292) rotate(-6)">
+    <path d="M-36-6Q-18-16 0-8Q18-16 36-6V14Q18 4 0 12Q-18 4-36 14Z" fill="#2b6cb0"/>
+    <path d="M-33-9Q-17-18 0-10V9Q-17 0-33 9Z" fill="#fffdf6" stroke="#d8cdb8" stroke-width="1"/>
+    <path d="M33-9Q17-18 0-10V9Q17 0 33 9Z" fill="#fffdf6" stroke="#d8cdb8" stroke-width="1"/>
+    <g fill="none" stroke="#b9ad97" stroke-width="1.6" stroke-linecap="round">
+      <path d="M-28-6Q-17-12-5-7"/><path d="M-28-1Q-17-7-5-2"/><path d="M-28 4Q-17-2-5 3"/>
+      <path d="M5-7Q17-12 28-6"/><path d="M5-2Q17-7 28-1"/><path d="M5 3Q17-2 28 4"/>
+    </g>
+    <path d="M0-10V10" stroke="#c9bda6" stroke-width="1.4"/>
   </g>
   </svg>
 </svg>

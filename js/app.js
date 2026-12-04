@@ -75,7 +75,7 @@
     if (b.estDernierJour) {
       titre = C.prenom + ", c'est le grand jour :";
       nombre = "Dernier jour !";
-      libelle = "Ce soir, la quille ! 🍷";
+      libelle = "Ce soir, la quille ! 🌴";
     } else {
       enTexte = false;
       titre = C.prenom + ", plus que";

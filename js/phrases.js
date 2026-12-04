@@ -47,8 +47,10 @@
     "Dans {n} jours : réveil libre, journée libre, forfait illimité.",
     "Bientôt, les seuls dossiers à traiter seront ceux des chaises longues.",
     "Bientôt, le mot « réunion » voudra dire « déjeuner entre copines ».",
-    "Le compte à rebours le plus attendu depuis le beaujolais nouveau.",
-    "Encore {n} jours, et on débouche la bouteille."
+    "Le transat est réservé. Le parasol aussi. Il ne manque plus que toi.",
+    "Encore {n} jours, et le seul choix difficile sera : quel livre pour la plage ?",
+    "Bientôt, la seule marée à surveiller sera celle de l'océan.",
+    "Prochaine réunion importante : toi, un transat et un bon bouquin."
   ];
 
   var api = {

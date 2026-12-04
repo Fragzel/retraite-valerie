@@ -1,6 +1,6 @@
 // Service worker « réseau d'abord » : on prend toujours la dernière version en ligne,
 // et on se rabat sur la copie en cache si le Wi-Fi est coupé.
-var CACHE = "quille-v5";
+var CACHE = "quille-v6";
 var FICHIERS = [
   "./",
   "index.html",
@@ -13,7 +13,7 @@ var FICHIERS = [
   "vendor/qrcode.js",
   "manifest.webmanifest",
   "icon.svg",
-  "bouteille.svg",
+  "vacances.svg",
   "icon-192.png",
   "icon-512.png"
 ];

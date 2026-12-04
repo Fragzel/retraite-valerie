@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320">
+  <!-- Logo « Bientôt la quille ! » : plage, parasol, transat et livre.
+       icon.svg reprend le même dessin : modifier les deux ensemble. -->
+  <defs>
+    <linearGradient id="vq-mer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fd3e0"/>
+      <stop offset="1" stop-color="#1f8fb4"/>
+    </linearGradient>
+    <linearGradient id="vq-sable" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7b0"/>
+      <stop offset="1" stop-color="#f0bf6a"/>
+    </linearGradient>
+    <radialGradient id="vq-halo">
+      <stop offset="0.55" stop-color="#ffd166" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="vq-toile-parasol">
+      <path d="M-92 52C-92 2-50-16 0-16S92 2 92 52Q69 40 46 52Q23 40 0 52Q-23 40-46 52Q-69 40-92 52Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Soleil -->
+  <circle cx="214" cy="40" r="40" fill="url(#vq-halo)"/>
+  <circle cx="214" cy="40" r="22" fill="#ffd166"/>
+
+  <!-- Mer -->
+  <rect x="10" y="226" width="240" height="60" rx="30" fill="url(#vq-mer)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="3" stroke-linecap="round">
+    <path d="M30 240q8-6 16 0t16 0"/>
+    <path d="M186 238q8-6 16 0t16 0"/>
+    <path d="M110 250q8-6 16 0t16 0"/>
+  </g>
+
+  <!-- Sable -->
+  <path d="M2 300C38 254 222 250 258 300Q260 318 244 318H16Q0 318 2 300Z" fill="url(#vq-sable)"/>
+  <g fill="#d9a24f" opacity="0.6">
+    <circle cx="40" cy="304" r="2"/><circle cx="96" cy="296" r="1.6"/><circle cx="214" cy="292" r="1.8"/>
+    <circle cx="150" cy="306" r="1.6"/><circle cx="236" cy="306" r="2"/>
+  </g>
+
+  <!-- Parasol (penché, planté dans le sable) -->
+  <g transform="translate(122 66) rotate(-12)">
+    <rect x="-3.5" y="-14" width="7" height="230" rx="3" fill="#8a5a33"/>
+    <rect x="-3.5" y="-14" width="2.5" height="230" rx="1.2" fill="#ffffff" opacity="0.25"/>
+    <g clip-path="url(#vq-toile-parasol)">
+      <rect x="-100" y="-30" width="200" height="90" fill="#fff6ea"/>
+      <path d="M0-16C-40-14-70 4-92 54H-46C-40 20-22-4 0-16Z" fill="#ef5a5a"/>
+      <path d="M0-16C22-4 40 20 46 54H92C70 4 40-14 0-16Z" fill="#ef5a5a"/>
+    </g>
+    <path d="M-92 52C-92 2-50-16 0-16S92 2 92 52Q69 40 46 52Q23 40 0 52Q-23 40-46 52Q-69 40-92 52Z"
+          fill="none" stroke="#7a2e3a" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-70 10C-50-6-26-12-4-12" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="-19" r="5" fill="#8a5a33"/>
+  </g>
+
+  <!-- Transat -->
+  <g stroke-linecap="round" fill="none">
+    <!-- Montant arrière, derrière la toile -->
+    <path d="M34 182L122 296" stroke="#7d4f2a" stroke-width="7"/>
+    <!-- Toile rayée -->
+    <g stroke-linecap="butt">
+      <path d="M38 186Q72 286 140 248" stroke="#2f7fc1" stroke-width="26"/>
+      <path d="M38 186Q72 286 140 248" stroke="#fff6ea" stroke-width="16"/>
+      <path d="M38 186Q72 286 140 248" stroke="#2f7fc1" stroke-width="6"/>
+    </g>
+    <!-- Montant avant, devant la toile, et barres où la toile est tendue -->
+    <path d="M144 244L54 296" stroke="#9b6436" stroke-width="7"/>
+    <path d="M24 192L52 180" stroke="#9b6436" stroke-width="7"/>
+    <path d="M134 238L146 260" stroke="#9b6436" stroke-width="7"/>
+  </g>
+
+  <!-- Livre ouvert, posé sur le sable -->
+  <g transform="translate(196 292) rotate(-6)">
+    <path d="M-36-6Q-18-16 0-8Q18-16 36-6V14Q18 4 0 12Q-18 4-36 14Z" fill="#2b6cb0"/>
+    <path d="M-33-9Q-17-18 0-10V9Q-17 0-33 9Z" fill="#fffdf6" stroke="#d8cdb8" stroke-width="1"/>
+    <path d="M33-9Q17-18 0-10V9Q17 0 33 9Z" fill="#fffdf6" stroke="#d8cdb8" stroke-width="1"/>
+    <g fill="none" stroke="#b9ad97" stroke-width="1.6" stroke-linecap="round">
+      <path d="M-28-6Q-17-12-5-7"/><path d="M-28-1Q-17-7-5-2"/><path d="M-28 4Q-17-2-5 3"/>
+      <path d="M5-7Q17-12 28-6"/><path d="M5-2Q17-7 28-1"/><path d="M5 3Q17-2 28 4"/>
+    </g>
+    <path d="M0-10V10" stroke="#c9bda6" stroke-width="1.4"/>
+  </g>
+</svg>
