@@ -57,7 +57,7 @@
     if (b.restants === 1) return "Le prochain jour de travail sera le dernier ! 🎉";
     var s = b.statut;
     if (s.raison === "weekend") return "C'est le week-end, il ne compte pas 😎";
-    if (s.raison === "vendredi") return "Vendredi off : aujourd'hui ne compte pas 😎";
+    if (s.raison === "vendredi") return ""; // pas de bandeau les vendredis non travaillés
     if (s.raison === "ferie") return s.detail + " : férié, ça ne compte pas 🎈";
     if (s.raison === "conge") return "En congé" + (s.detail ? " (" + s.detail + ")" : "") + " 🌴";
     if (PALIERS.indexOf(b.restants) >= 0) return "🎯 Cap des " + b.restants + " jours !";
