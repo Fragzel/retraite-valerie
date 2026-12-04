@@ -1,6 +1,6 @@
 // Service worker « réseau d'abord » : on prend toujours la dernière version en ligne,
 // et on se rabat sur la copie en cache si le Wi-Fi est coupé.
-var CACHE = "quille-v4";
+var CACHE = "quille-v5";
 var FICHIERS = [
   "./",
   "index.html",
@@ -19,7 +19,10 @@ var FICHIERS = [
 ];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS); }));
+  // cache: "reload" : on ignore le cache du navigateur (GitHub Pages le garde 10 minutes).
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(FICHIERS.map(function (f) { return new Request(f, { cache: "reload" }); }));
+  }));
   self.skipWaiting();
 });
 
@@ -39,11 +42,17 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(requete.url);
   var memeSite = url.origin === self.location.origin;
   var police = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
-  // Les CSV du Google Sheet ne passent pas par ici : app.js garde sa propre copie.
+  // Les données du serveur Google ne passent pas par ici : app.js garde sa propre copie.
   if (!memeSite && !police) return;
 
   e.respondWith(
-    fetch(requete)
+    // Fichiers du site : on demande toujours au serveur s'il y a plus récent.
+    (memeSite ? fetch(requete.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(requete))
+      .then(function (reponse) {
+        // Une page redirigée (adresse sans « / » final) ne peut pas servir de réponse de navigation.
+        if (reponse.redirected && requete.mode === "navigate") return fetch(requete);
+        return reponse;
+      })
       .then(function (reponse) {
         if (reponse.ok || reponse.type === "opaque") {
           var copie = reponse.clone();
