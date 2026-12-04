@@ -303,3 +303,14 @@ input:focus, select:focus, textarea:focus {
   background: #f6eee3;
 }
 .form-conge .bouton { margin-top: 12px; }
+
+/* ---------- Logo bouteille ---------- */
+
+.logo-page {
+  display: block;
+  height: 72px;
+  width: auto;
+  margin: 0 auto 10px;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}

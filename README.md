@@ -1,8 +1,8 @@
-# Afficheur « Bientôt la retraite ! »
+# Afficheur « Bientôt la quille ! » 🍷
 
 Une tablette posée sur le bureau de Valérie affiche en permanence :
 
-- le **nombre de jours de travail** avant sa retraite. Le calcul exclut les week-ends, les jours fériés, ses vendredis non travaillés (elle travaille un vendredi sur deux) et ses congés ;
+- le **nombre de jours de travail avant la quille**, à côté d'une bouteille de vin. Le calcul exclut les week-ends, les jours fériés, ses vendredis non travaillés (elle travaille un vendredi sur deux) et ses congés ;
 - des **petites phrases rigolotes** qui changent toutes les 30 secondes. Ses collègues peuvent en écrire en scannant le **QR code** de l'écran ;
 - des messages du jour (« Encore un lundi de moins 💪 », « En congé 🌴 », « Cap des 100 jours ! »…), puis « Dernier jour ! » avec des confettis. Rien n'est prévu après le départ : l'écran « Dernier jour ! » reste affiché.
 
@@ -27,7 +27,7 @@ Le QR code de l'écran pointe vers `phrase.html`, à côté de l'écran sur GitH
 
 ## 1. Créer la feuille Google et le serveur
 
-1. Sur [sheets.google.com](https://sheets.google.com), créer une feuille vide, par exemple « Afficheur retraite ».
+1. Sur [sheets.google.com](https://sheets.google.com), créer une feuille vide, par exemple « La quille ».
 2. *Fichier* › *Paramètres* : paramètres régionaux **France** et fuseau horaire **Paris**.
 3. *Extensions* › **Apps Script**. Effacer le contenu de `Code.gs` et coller à la place celui de [`apps-script/Code.gs`](apps-script/Code.gs). Enregistrer (💾).
 4. En haut, choisir la fonction **`installer`** puis cliquer sur **▶ Exécuter**. Google demande une autorisation : *Examiner les autorisations* › ton compte › *Paramètres avancés* › *Accéder à … (non sécurisé)* › *Autoriser*. C'est normal : le script est le tien et n'a pas été « vérifié » par Google.
@@ -49,7 +49,7 @@ Le QR code de l'écran pointe vers `phrase.html`, à côté de l'écran sur GitH
 ```bash
 git init
 git add .
-git commit -m "Afficheur retraite de Valérie"
+git commit -m "Afficheur de la quille de Valérie"
 git branch -M main
 git remote add origin https://github.com/<ton-pseudo>/retraite-valerie.git
 git push -u origin main
@@ -88,12 +88,11 @@ Les mêmes données sont aussi visibles et modifiables directement dans la feuil
 - Fully en **plein écran** (pas de barre d'adresse ni de barre d'état), **Keep Screen On** et **Launch on Boot** activés ;
 - « Rester activé » (écran allumé en charge) activé dans Android.
 
-Il reste à faire, une fois l'adresse GitHub Pages connue :
-1. Dans Fully, balayer depuis le bord gauche de l'écran › *Settings* › *Web Content Settings* › **Start URL** : mettre l'adresse de l'écran. Pour l'instant, elle pointe vers un serveur de test sur l'ordinateur.
-2. Revenir à l'écran (bouton Retour).
+- *Start URL* de Fully : `https://fragzel.github.io/retraite-valerie/`. Pour la changer : balayer depuis le bord gauche de l'écran › *Settings* › *Web Content Settings* › **Start URL** ;
+- **certificat « ISRG Root X1 »** de Let's Encrypt installé dans Android (*Paramètres* › *Sécurité* › *Certificats de confiance* › *Utilisateur*). Sans lui, Android 5 refuse le site : ses certificats racines datent de 2014, et celui de GitHub Pages est plus récent. Android a imposé un **code PIN** de verrouillage pour l'installer ; Fully s'affiche quand même par-dessus l'écran de verrouillage. Certificat officiel : `https://letsencrypt.org/certs/isrgrootx1.der`, empreinte SHA-256 `96BCEC06…BDDF08C6`, valable jusqu'en 2035.
 
 À savoir :
-- Android 5 ne connaît pas les émojis récents (🥳, 🥂, 🫶…). L'écran retire ceux que tapent les collègues, et le code n'en utilise pas (vérifié par `node --test`).
+- Android 5 ne connaît pas les émojis récents (🥳, 🍾, 🫶…). L'écran retire ceux que tapent les collègues, et le code n'en utilise pas (vérifié par `node --test`).
 - Brancher la tablette en permanence. Elle ne sait pas limiter la charge à 85 % : surveiller que la batterie ne gonfle pas.
 - Couper les sons et les notifications.
 - Toucher l'écran fait passer à la phrase suivante.
@@ -124,7 +123,7 @@ Les collègues, eux, scannent le QR code avec leur propre téléphone (4G ou Wi-
 
 - Phrases par défaut : `js/phrases.js`. Les marqueurs `{prenom}` et `{n}` (jours restants) sont remplacés automatiquement.
 - Couleurs : variables en haut de `css/style.css` (écran) et de `css/pages.css` (pages Réglages et Phrase).
-- Si tu ajoutes un fichier à l'écran, ajoute-le aussi à la liste de `sw.js` et change le numéro de `CACHE` (`retraite-v4`…).
+- Si tu ajoutes un fichier à l'écran, ajoute-le aussi à la liste de `sw.js` et change le numéro de `CACHE` (`quille-v5`…).
 
 ## Contenu du dossier
 

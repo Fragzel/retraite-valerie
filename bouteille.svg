@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 400">
+  <!-- Bouteille de vin : logo « Bientôt la quille ! » -->
+  <defs>
+    <linearGradient id="verre" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a1430"/>
+      <stop offset="0.45" stop-color="#8e2a4a"/>
+      <stop offset="1" stop-color="#4a0f27"/>
+    </linearGradient>
+  </defs>
+  <!-- Capsule -->
+  <rect x="54" y="6" width="52" height="58" rx="8" fill="#ffd166"/>
+  <rect x="54" y="48" width="52" height="8" fill="#f9a35b"/>
+  <!-- Verre -->
+  <path d="M58 60H102V128C102 164 156 176 156 230V374Q156 394 136 394H24Q4 394 4 374V230C4 176 58 164 58 128Z" fill="url(#verre)"/>
+  <!-- Reflet -->
+  <rect x="20" y="226" width="12" height="140" rx="6" fill="#fff" opacity="0.28"/>
+  <rect x="64" y="70" width="7" height="60" rx="3.5" fill="#fff" opacity="0.22"/>
+  <!-- Étiquette -->
+  <rect x="26" y="250" width="108" height="104" rx="12" fill="#fffaf3"/>
+  <rect x="34" y="258" width="92" height="88" rx="8" fill="none" stroke="#e0607e" stroke-width="3"/>
+  <text x="80" y="294" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="22" fill="#6d3a7a">LA</text>
+  <text x="80" y="326" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="25" fill="#6d3a7a" textLength="80" lengthAdjust="spacingAndGlyphs">QUILLE</text>
+</svg>

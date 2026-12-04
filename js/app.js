@@ -74,18 +74,19 @@
     // Rien n'est prévu après le départ : l'écran « Dernier jour ! » reste affiché.
     if (b.estDernierJour) {
       titre = C.prenom + ", c'est le grand jour :";
-      nombre = "Dernier jour !";
-      libelle = "Ce soir, la retraite ! 🎉";
+      nombre = "Dernier jour !";
+      libelle = "Ce soir, la quille ! 🍷";
     } else {
       enTexte = false;
       titre = C.prenom + ", plus que";
       nombre = String(b.restants);
-      libelle = b.restants > 1 ? "jours de travail avant la retraite" : "jour de travail avant la retraite !";
+      libelle = b.restants > 1 ? "jours de travail avant la quille" : "jour de travail avant la quille !";
     }
 
     $("titre").textContent = titre;
     $("nombre").textContent = nombre;
     $("nombre").classList.toggle("texte", enTexte);
+    $("ligne-nombre").classList.toggle("texte", enTexte);
     $("libelle").textContent = libelle;
 
     var message = messageDuJour(b);

@@ -1,5 +1,5 @@
 // ============================================================
-//  Afficheur retraite : le petit serveur, hébergé gratuitement par Google.
+//  Afficheur « Bientôt la quille ! » : le petit serveur, hébergé gratuitement par Google.
 //  À coller dans la feuille Google : Extensions › Apps Script (voir README, étape 2).
 //
 //  Il range tout dans la feuille, dans trois onglets créés automatiquement :
