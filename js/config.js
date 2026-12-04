@@ -6,7 +6,7 @@
 var CONFIG = {
   // Adresse du petit serveur Google Apps Script (README, étape 2).
   // Elle ressemble à https://script.google.com/macros/s/AKfy…/exec
-  apiUrl: "",
+  apiUrl: "https://script.google.com/macros/s/AKfycbxjMuX-yH5SEsEr2DZ5pTMTnHl7vkovtalY8t7-w5MSuza2-ppbaKO_DCOk4ka6GE_Q/exec",
 
   // Valeurs de départ, utilisées tant que le serveur n'a pas répondu.
   // Ensuite, ce sont celles de la page Réglages qui comptent.
