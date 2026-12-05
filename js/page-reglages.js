@@ -72,8 +72,6 @@
     s.value = v;
   }
   remplirHeures("heureFinJournee", 11, 20, 0.5);
-  remplirHeures("nuitDebut", 17, 23, 1);
-  remplirHeures("nuitFin", 4, 10, 1);
 
   // ---------- Formulaire des réglages ----------
   function cocher(nom, valeur) {
@@ -90,10 +88,7 @@
     $("dernierJour").value = r.dernierJour;
     $("debutDecompte").value = r.debutDecompte || "";
     choisirHeure("heureFinJournee", r.heureFinJournee);
-    choisirHeure("nuitDebut", r.nuitDebut);
-    choisirHeure("nuitFin", r.nuitFin);
     $("lundiPentecoteFerie").checked = !!r.lundiPentecoteFerie;
-    $("nuitLeWeekend").checked = !!r.nuitLeWeekend;
     var ref = Cal.depuisISO(r.vendrediTravailleReference);
     cocher("vendredis", ref === null ? "tous" : "alternes");
     cocher("ce-vendredi", ref === null || vendrediTravaille(vendredi, ref) ? "oui" : "non");
@@ -113,10 +108,7 @@
       vendrediTravailleReference: ref,
       lundiPentecoteFerie: $("lundiPentecoteFerie").checked,
       heureFinJournee: Number($("heureFinJournee").value),
-      debutDecompte: $("debutDecompte").value,
-      nuitDebut: Number($("nuitDebut").value),
-      nuitFin: Number($("nuitFin").value),
-      nuitLeWeekend: $("nuitLeWeekend").checked
+      debutDecompte: $("debutDecompte").value
     };
     if (!r.debutDecompte) delete r.debutDecompte;
     return r;

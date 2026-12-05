@@ -268,16 +268,6 @@ body {
 
 #etat.erreur { color: var(--soleil); }
 
-/* ---------- Mode nuit ---------- */
-
-body.nuit {
-  background-color: #000;
-  background-image: none;
-}
-
-body.nuit #ecran { opacity: 0.3; }
-body.nuit .confettis { display: none; }
-
 /* ---------- Confettis ---------- */
 
 .confettis {
@@ -317,8 +307,6 @@ body.nuit .confettis { display: none; }
   pointer-events: none;
   overflow: hidden;
 }
-
-body.nuit .noel { display: none; }
 
 /* Bonnet de Père Noël à la place du guillemet de la carte */
 body.noel .carte::before {

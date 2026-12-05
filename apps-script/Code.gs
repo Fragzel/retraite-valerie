@@ -22,10 +22,7 @@ var REGLAGES = {
   vendrediTravailleReference: { type: "date", vide: true, defaut: "2026-10-16", aide: "Un vendredi travaillé (vide = tous les vendredis)" },
   lundiPentecoteFerie: { type: "booleen", defaut: true, aide: "Lundi de Pentecôte férié (oui/non)" },
   heureFinJournee: { type: "nombre", min: 0, max: 24, defaut: 17, aide: "Heure de fin de journée" },
-  debutDecompte: { type: "date", defaut: "2026-10-01", aide: "Point de départ de la barre de progression" },
-  nuitDebut: { type: "nombre", min: 0, max: 24, defaut: 20, aide: "Écran sombre à partir de (heure)" },
-  nuitFin: { type: "nombre", min: 0, max: 24, defaut: 7, aide: "Écran normal à partir de (heure)" },
-  nuitLeWeekend: { type: "booleen", defaut: true, aide: "Écran sombre le week-end (oui/non)" }
+  debutDecompte: { type: "date", defaut: "2026-10-01", aide: "Point de départ de la barre de progression" }
 };
 
 var LONGUEUR_PHRASE = 200;

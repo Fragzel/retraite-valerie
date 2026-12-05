@@ -16,9 +16,6 @@ var CONFIG = {
   lundiPentecoteFerie: true,
   heureFinJournee: 17,
   debutDecompte: "2026-10-01",
-  nuitDebut: 20,
-  nuitFin: 7,
-  nuitLeWeekend: true,
 
   // Durée d'affichage de chaque phrase, en secondes.
   rotationSecondes: 30,

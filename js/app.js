@@ -11,7 +11,7 @@
   var PHRASES_DEFAUT = P.PHRASES_DEFAUT.map(function (t) { return { texte: t, auteur: "" }; });
 
   // ---------- Date courante, simulable pour tester ----------
-  // ?date=2027-07-02 ou ?date=2027-07-02T18:30 ; ?nuit=1 / ?nuit=0 force le mode nuit.
+  // ?date=2027-07-02 ou ?date=2027-07-02T18:30
   var params = new URLSearchParams(location.search);
   var dateSimulee = params.get("date");
 
@@ -279,7 +279,7 @@
       });
   }
 
-  // ---------- Pied de page, horloge, mode nuit ----------
+  // ---------- Pied de page, horloge ----------
   function afficherEtat() {
     var n = phrasesCollegues.length;
     var texte = n ? "💬 " + n + " phrase" + (n > 1 ? "s" : "") + " des collègues" : "";
@@ -292,13 +292,6 @@
     var d = maintenant();
     $("horloge").textContent = d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })
       .replace(/(^|\s)1 /, "$11er ") + " · " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-
-    var h = d.getHours();
-    var weekend = d.getDay() === 0 || d.getDay() === 6;
-    var nuit = h >= C.nuitDebut || h < C.nuitFin || (C.nuitLeWeekend && weekend);
-    if (params.has("nuit")) nuit = params.get("nuit") === "1";
-    else if (dateSimulee) nuit = false;
-    document.body.classList.toggle("nuit", nuit);
   }
 
   // ---------- QR code vers la page phrase.html (à côté de celle-ci) ----------

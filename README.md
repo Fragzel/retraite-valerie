@@ -116,8 +116,7 @@ Les collègues, eux, scannent le QR code avec leur propre téléphone (4G ou Wi-
 - Simuler une date en ajoutant un paramètre à l'adresse :
   - `index.html?date=2026-12-25` : jour férié ;
   - `index.html?date=2027-07-01T10:00` : dernier jour ;
-  - `index.html?date=2027-06-30T18:00` : veille du dernier jour ;
-  - `index.html?nuit=1` : mode nuit.
+  - `index.html?date=2027-06-30T18:00` : veille du dernier jour.
 - Tests automatiques (calcul des jours, serveur Apps Script simulé, émojis) : `node --test` (Node 18 ou plus).
 
 ## Personnaliser
